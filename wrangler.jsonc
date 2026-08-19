@@ -1,0 +1,52 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mija-educare-worker",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-08-08",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "vars": {
+    "APP_ENV": "production"
+  },
+  "r2_buckets": [
+    {
+      "binding": "PRIVATE_BUCKET",
+      "bucket_name": "mija-private-assets"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "AI_JOBS_QUEUE",
+        "queue": "mija-ai-jobs"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "mija-ai-jobs",
+        "max_batch_size": 5,
+        "max_batch_timeout": 30
+      }
+    ]
+  },
+  "triggers": {
+    "crons": [
+      "0 0 * * *",     // Daily tasks, cleanup, expired sessions
+      "*/15 * * * *"   // Queue retry
+    ]
+  },
+  "env": {
+    "production": {
+      "hyperdrive": [
+        {
+          "binding": "DB_HYPERDRIVE",
+          "id": "YOUR_HYPERDRIVE_ID_HERE"
+        }
+      ]
+    }
+  },
+  "observability": {
+    "enabled": true
+  }
+}

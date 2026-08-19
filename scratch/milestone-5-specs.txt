@@ -1,0 +1,138 @@
+=== PHẦN 52 - 55 ===
+1870: 
+1871: # PHẦN 52 — STUDENT GRADES
+1872: 
+1873: Thay placeholder.
+1874: 
+1875: Hiển thị:
+1876: 
+1877: ```text
+1878: Assignments
+1879: Exams
+1880: Subjects
+1881: Recent grades
+1882: Feedback
+1883: Trend
+1884: ```
+1885: 
+1886: Student chỉ xem của mình.
+1887: 
+1888: ---
+1889: 
+1890: # PHẦN 53 — DAILY TASKS
+1891: 
+1892: Schema có daily_tasks nhưng chưa có UI/API đầy đủ.
+1893: 
+1894: Tạo:
+1895: 
+1896: ```text
+1897: /dashboard/student/today
+1898: ```
+1899: 
+1900: Sections:
+1901: 
+1902: ```text
+1903: Hôm nay
+1904: Quá hạn
+1905: Sắp tới
+1906: Đã hoàn thành
+1907: ```
+1908: 
+1909: Task types:
+1910: 
+1911: ```text
+1912: assignment
+1913: revision
+1914: catchup
+1915: teacher_task
+1916: ai_task
+1917: ```
+1918: 
+1919: ---
+1920: 
+1921: # PHẦN 54 — PROGRESS TRACKING
+1922: 
+1923: Hiện chưa có module hoàn chỉnh.
+1924: 
+1925: Database thêm khi cần:
+1926: 
+1927: ```text
+1928: learning_events
+1929: student_skills
+1930: student_mastery
+1931: topic_mastery
+1932: learning_difficulties
+1933: student_interventions
+1934: ```
+1935: 
+1936: Teacher:
+1937: 
+1938: ```text
+1939: Student progress
+1940: Class progress
+1941: Subject mastery
+1942: Weak topics
+1943: Strong topics
+1944: Recurring mistakes
+1945: Completion
+1946: Attendance
+1947: Assignments
+1948: Exams
+1949: ```
+1950: 
+1951: ---
+1952: 
+1953: # PHẦN 55 — PARENT DASHBOARD
+1954: 
+1955: Thay ParentChildren placeholder.
+1956: 
+1957: Có child switcher.
+1958: 
+1959: Hiển thị:
+1960: 
+1961: ```text
+1962: Attendance
+1963: Late/Absence
+1964: Assignments
+1965: Upcoming Exams
+1966: Grades
+1967: Behavior
+1968: Tasks
+1969: Progress
+1970: Teacher messages
+1971: Announcements
+1972: SMS preferences
+1973: ```
+1974: 
+1975: Parent chỉ xem child trong `student_parents`.
+1976: 
+1977: ---
+1978: 
+1979: # PHẦN 56 — NOTIFICATION CENTER ĐANG THIẾU
+
+=== MILESTONE 5 SYSTEM SPECS ===
+3590: 4.12 Essay grading.
+3591: 
+3592: 4.13 Student grades.
+3593: 
+3594: ---
+3595: 
+3596: # MILESTONE 5 — STUDENT / PARENT
+3597: 
+3598: 5.1 Student Today.
+3599: 
+3600: 5.2 Daily tasks.
+3601: 
+3602: 5.3 Progress Tracking.
+3603: 
+3604: 5.4 Parent dashboard.
+3605: 
+3606: 5.5 Parent notifications.
+3607: 
+3608: 5.6 Parent reports.
+3609: 
+3610: ---
+3611: 
+3612: # MILESTONE 6 — eSMS
+3613: 
+3614: 6.1 Remove active Zalo.

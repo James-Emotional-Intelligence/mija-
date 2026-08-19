@@ -1,0 +1,672 @@
+Line 2079: # PHẦN 60 — BỎ ZALO KHỎI ACTIVE SYSTEM
+  2079: # PHẦN 60 — BỎ ZALO KHỎI ACTIVE SYSTEM
+  2080: 
+  2081: Tôi đã quyết định MIJA không còn sử dụng Zalo.
+  2082: 
+  2083: Hiện code vẫn có:
+  2084: 
+  2085: ```text
+  2086: worker/src/routes/zalo.ts
+  2087: ```
+  2088: 
+  2089: `worker/src/index.ts` vẫn:
+  2090: 
+  2091: ```text
+  2092: import zaloRouter
+  2093: app.route('/api/v1/zalo', zaloRouter)
+  2094: ```
+  2095: 
+  2096: Cron còn mô tả:
+  2097: 
+  2098: ```text
+  2099: Zalo token refresh
+  2100: ```
+  2101: 
+  2102: Queue comment còn:
+  2103: 
+  2104: ```text
+  2105: send Zalo notifications
+  2106: ```
+  2107: 
+  2108: AI announcement còn output:
+  2109: 
+  2110: ```text
+  2111: zaloVersion
+  2112: ```
+  2113: 
+  2114: Phải sửa.
+  2115: 
+  2116: ---
+  2117: 
+  2118: # PHẦN 61 — DEPRECATE ZALO AN TOÀN
+-------------------------
+Line 2118: # PHẦN 61 — DEPRECATE ZALO AN TOÀN
+  2118: # PHẦN 61 — DEPRECATE ZALO AN TOÀN
+  2119: 
+  2120: Không DROP tables ngay.
+  2121: 
+  2122: Thực hiện:
+  2123: 
+  2124: 1. remove active Zalo frontend menu;
+  2125: 2. unmount Zalo route production;
+  2126: 3. remove Zalo Cron behavior;
+  2127: 4. remove Zalo queue business references;
+  2128: 5. đổi AI `zaloVersion` → `smsVersion`;
+  2129: 6. update docs;
+  2130: 7. giữ old table nếu migration already applied;
+  2131: 8. đánh dấu deprecated.
+  2132: 
+  2133: Không cần phá migration 0001 chỉ để xóa Zalo.
+  2134: 
+  2135: ---
+  2136: 
+  2137: # PHẦN 62 — FEATURES.md ĐANG SAI
+  2138: 
+  2139: Hiện:
+  2140: 
+  2141: `docs/FEATURES.md`
+  2142: 
+  2143: vẫn mô tả:
+  2144: 
+  2145: ```text
+  2146: Zalo Official Account
+  2147: ```
+  2148: 
+  2149: như feature active.
+  2150: 
+  2151: Update thành:
+  2152: 
+  2153: ```text
+  2154: SMS / eSMS
+  2155: ```
+  2156: 
+  2157: Documentation phải phản ánh code thật.
+-------------------------
+Line 2161: # PHẦN 63 — eSMS HIỆN CHƯA IMPLEMENT THẬT
+  2161: # PHẦN 63 — eSMS HIỆN CHƯA IMPLEMENT THẬT
+  2162: 
+  2163: Hiện code chỉ mới có env:
+  2164: 
+  2165: ```text
+  2166: ENABLE_SMS
+  2167: SMS_PROVIDER
+  2168: ESMS_API_KEY
+  2169: ESMS_SECRET_KEY
+  2170: ESMS_BRANDNAME
+  2171: ```
+  2172: 
+  2173: và:
+  2174: 
+  2175: ```text
+  2176: docs/SMS_ARCHITECTURE.md
+  2177: ```
+  2178: 
+  2179: Chưa có:
+  2180: 
+  2181: ```text
+  2182: EsmsProvider
+  2183: SmsService
+  2184: SMS Queue processor
+  2185: SMS DB migration
+  2186: SMS Settings UI
+  2187: SMS logs
+  2188: SMS quota
+  2189: ```
+  2190: 
+  2191: Phải xây.
+  2192: 
+  2193: ---
+  2194: 
+  2195: # PHẦN 64 — eSMS PROVIDER ARCHITECTURE
+  2196: 
+  2197: Tạo:
+  2198: 
+  2199: ```text
+  2200: worker/src/sms/
+-------------------------
+Line 2195: # PHẦN 64 — eSMS PROVIDER ARCHITECTURE
+  2195: # PHẦN 64 — eSMS PROVIDER ARCHITECTURE
+  2196: 
+  2197: Tạo:
+  2198: 
+  2199: ```text
+  2200: worker/src/sms/
+  2201: ```
+  2202: 
+  2203: gợi ý:
+  2204: 
+  2205: ```text
+  2206: sms-provider.ts
+  2207: sms-service.ts
+  2208: esms-provider.ts
+  2209: sms-template-service.ts
+  2210: sms-types.ts
+  2211: sms-errors.ts
+  2212: phone.ts
+  2213: ```
+  2214: 
+  2215: Interface:
+  2216: 
+  2217: ```ts
+  2218: interface SmsProvider {
+  2219:   send(message: SmsMessage): Promise<SmsSendResult>;
+  2220: }
+  2221: ```
+  2222: 
+  2223: Business code không được gọi eSMS trực tiếp.
+  2224: 
+  2225: ---
+  2226: 
+  2227: # PHẦN 65 — eSMS API
+  2228: 
+  2229: Trước khi gọi production:
+  2230: 
+  2231: tra tài liệu CHÍNH THỨC eSMS hiện hành.
+  2232: 
+  2233: Xác minh:
+  2234: 
+-------------------------
+Line 2227: # PHẦN 65 — eSMS API
+  2227: # PHẦN 65 — eSMS API
+  2228: 
+  2229: Trước khi gọi production:
+  2230: 
+  2231: tra tài liệu CHÍNH THỨC eSMS hiện hành.
+  2232: 
+  2233: Xác minh:
+  2234: 
+  2235: ```text
+  2236: endpoint
+  2237: authentication
+  2238: ApiKey
+  2239: SecretKey
+  2240: Brandname
+  2241: Content
+  2242: Phone
+  2243: SmsType
+  2244: RequestId
+  2245: CallbackUrl
+  2246: response format
+  2247: error codes
+  2248: delivery callback
+  2249: OTP
+  2250: ```
+  2251: 
+  2252: Không tự đoán endpoint.
+  2253: 
+  2254: Không copy blog cũ nếu docs chính thức khác.
+  2255: 
+  2256: ---
+  2257: 
+  2258: # PHẦN 66 — SMS SECRETS
+  2259: 
+  2260: Không bao giờ:
+  2261: 
+  2262: ```text
+  2263: VITE_ESMS_API_KEY
+  2264: VITE_ESMS_SECRET_KEY
+  2265: ```
+  2266: 
+-------------------------
+Line 2258: # PHẦN 66 — SMS SECRETS
+  2258: # PHẦN 66 — SMS SECRETS
+  2259: 
+  2260: Không bao giờ:
+  2261: 
+  2262: ```text
+  2263: VITE_ESMS_API_KEY
+  2264: VITE_ESMS_SECRET_KEY
+  2265: ```
+  2266: 
+  2267: Local:
+  2268: 
+  2269: `.dev.vars`
+  2270: 
+  2271: Production:
+  2272: 
+  2273: Cloudflare Secrets.
+  2274: 
+  2275: Không có endpoint GET trả SecretKey.
+  2276: 
+  2277: ---
+  2278: 
+  2279: # PHẦN 67 — SMS DATABASE
+  2280: 
+  2281: `docs/SMS_ARCHITECTURE.md` có nói tới `0003_create_sms_schema.sql`
+  2282: 
+  2283: NHƯNG file migration đó hiện CHƯA tồn tại trong code.
+  2284: 
+  2285: Do auth fix có thể sử dụng migration 0003:
+  2286: 
+  2287: KHÔNG hardcode số 0003 cho SMS.
+  2288: 
+  2289: Tìm migration number tiếp theo sau auth/migration fixes.
+  2290: 
+  2291: Tạo:
+  2292: 
+  2293: ```text
+  2294: sms_templates
+  2295: sms_delivery_logs
+  2296: sms_usage_counters
+  2297: notification_preferences
+-------------------------
+Line 2279: # PHẦN 67 — SMS DATABASE
+  2279: # PHẦN 67 — SMS DATABASE
+  2280: 
+  2281: `docs/SMS_ARCHITECTURE.md` có nói tới `0003_create_sms_schema.sql`
+  2282: 
+  2283: NHƯNG file migration đó hiện CHƯA tồn tại trong code.
+  2284: 
+  2285: Do auth fix có thể sử dụng migration 0003:
+  2286: 
+  2287: KHÔNG hardcode số 0003 cho SMS.
+  2288: 
+  2289: Tìm migration number tiếp theo sau auth/migration fixes.
+  2290: 
+  2291: Tạo:
+  2292: 
+  2293: ```text
+  2294: sms_templates
+  2295: sms_delivery_logs
+  2296: sms_usage_counters
+  2297: notification_preferences
+  2298: notification_deliveries
+  2299: ```
+  2300: 
+  2301: hoặc schema normalized tương đương.
+  2302: 
+  2303: ---
+  2304: 
+  2305: # PHẦN 68 — SMS DELIVERY LOG
+  2306: 
+  2307: Fields:
+  2308: 
+  2309: ```text
+  2310: id
+  2311: school_id
+  2312: notification_id
+  2313: user_id
+  2314: provider
+  2315: recipient_phone_masked
+  2316: message_type
+  2317: template_id
+  2318: request_id
+-------------------------
+Line 2305: # PHẦN 68 — SMS DELIVERY LOG
+  2305: # PHẦN 68 — SMS DELIVERY LOG
+  2306: 
+  2307: Fields:
+  2308: 
+  2309: ```text
+  2310: id
+  2311: school_id
+  2312: notification_id
+  2313: user_id
+  2314: provider
+  2315: recipient_phone_masked
+  2316: message_type
+  2317: template_id
+  2318: request_id
+  2319: provider_message_id
+  2320: status
+  2321: retry_count
+  2322: error_code
+  2323: error_message
+  2324: queued_at
+  2325: accepted_at
+  2326: sent_at
+  2327: delivered_at
+  2328: failed_at
+  2329: created_at
+  2330: updated_at
+  2331: ```
+  2332: 
+  2333: Không log API/Secret key.
+  2334: 
+  2335: ---
+  2336: 
+  2337: # PHẦN 69 — SMS QUEUE
+  2338: 
+  2339: Không gửi eSMS trực tiếp trong attendance request.
+  2340: 
+  2341: Flow:
+  2342: 
+  2343: ```text
+  2344: Save business data
+-------------------------
+Line 2337: # PHẦN 69 — SMS QUEUE
+  2337: # PHẦN 69 — SMS QUEUE
+  2338: 
+  2339: Không gửi eSMS trực tiếp trong attendance request.
+  2340: 
+  2341: Flow:
+  2342: 
+  2343: ```text
+  2344: Save business data
+  2345: ↓
+  2346: Commit MySQL
+  2347: ↓
+  2348: Create notification
+  2349: ↓
+  2350: Create delivery
+  2351: ↓
+  2352: Queue SMS_SEND
+  2353: ↓
+  2354: Return HTTP success
+  2355: ↓
+  2356: Queue consumer
+  2357: ↓
+  2358: SmsService
+  2359: ↓
+  2360: EsmsProvider
+  2361: ```
+  2362: 
+  2363: ---
+  2364: 
+  2365: # PHẦN 70 — QUEUE CONSUMER HIỆN CHƯA LÀM GÌ
+  2366: 
+  2367: `worker/src/index.ts`
+  2368: 
+  2369: hiện nhận queue message rồi gần như:
+  2370: 
+  2371: ```text
+  2372: message.ack()
+  2373: ```
+  2374: 
+  2375: ngay.
+  2376: 
+-------------------------
+Line 2400: # PHẦN 71 — SMS QUOTA / COST CONTROL
+  2400: # PHẦN 71 — SMS QUOTA / COST CONTROL
+  2401: 
+  2402: Bắt buộc.
+  2403: 
+  2404: School:
+  2405: 
+  2406: ```text
+  2407: daily SMS limit
+  2408: monthly SMS limit
+  2409: used today
+  2410: used month
+  2411: remaining
+  2412: ```
+  2413: 
+  2414: SMS mặc định chỉ cho sự kiện quan trọng:
+  2415: 
+  2416: ```text
+  2417: absence
+  2418: late
+  2419: emergency
+  2420: exam schedule change
+  2421: exam reminder
+  2422: OTP
+  2423: important parent meeting
+  2424: ```
+  2425: 
+  2426: Không SMS mặc định cho:
+  2427: 
+  2428: ```text
+  2429: AI job complete
+  2430: new flashcard
+  2431: every message
+  2432: every grade
+  2433: every assignment
+  2434: ```
+  2435: 
+  2436: ---
+  2437: 
+  2438: # PHẦN 72 — SMS IDEMPOTENCY
+  2439: 
+-------------------------
+Line 2438: # PHẦN 72 — SMS IDEMPOTENCY
+  2438: # PHẦN 72 — SMS IDEMPOTENCY
+  2439: 
+  2440: Không gửi trùng.
+  2441: 
+  2442: Ví dụ idempotency key:
+  2443: 
+  2444: ```text
+  2445: attendance:{attendanceRecordId}:parent:{parentId}:ABSENT
+  2446: ```
+  2447: 
+  2448: Nếu duplicate:
+  2449: 
+  2450: skip.
+  2451: 
+  2452: Không để giáo viên click Save 3 lần → gửi 3 SMS.
+  2453: 
+  2454: ---
+  2455: 
+  2456: # PHẦN 73 — SMS SETTINGS UI
+  2457: 
+  2458: School admin route:
+  2459: 
+  2460: ```text
+  2461: /dashboard/school-admin/sms
+  2462: ```
+  2463: 
+  2464: Hiển thị:
+  2465: 
+  2466: ```text
+  2467: Provider: eSMS
+  2468: Configured / Not configured
+  2469: Brandname
+  2470: Enable SMS
+  2471: Quota
+  2472: Usage
+  2473: Templates
+  2474: Notification types
+  2475: Delivery logs
+  2476: Test SMS
+  2477: ```
+-------------------------
+Line 2456: # PHẦN 73 — SMS SETTINGS UI
+  2456: # PHẦN 73 — SMS SETTINGS UI
+  2457: 
+  2458: School admin route:
+  2459: 
+  2460: ```text
+  2461: /dashboard/school-admin/sms
+  2462: ```
+  2463: 
+  2464: Hiển thị:
+  2465: 
+  2466: ```text
+  2467: Provider: eSMS
+  2468: Configured / Not configured
+  2469: Brandname
+  2470: Enable SMS
+  2471: Quota
+  2472: Usage
+  2473: Templates
+  2474: Notification types
+  2475: Delivery logs
+  2476: Test SMS
+  2477: ```
+  2478: 
+  2479: Không show SecretKey.
+  2480: 
+  2481: ---
+  2482: 
+  2483: # PHẦN 74 — SMS PREFERENCES PARENT
+  2484: 
+  2485: Parent có thể chọn:
+  2486: 
+  2487: ```text
+  2488: Vắng học SMS: ON
+  2489: Đi muộn SMS: ON
+  2490: Thi quan trọng SMS: ON
+  2491: Khẩn cấp SMS: ON
+  2492: Bài tập SMS: OFF
+  2493: Điểm SMS: OFF
+  2494: Báo cáo tuần SMS: OFF
+  2495: ```
+-------------------------
+Line 2483: # PHẦN 74 — SMS PREFERENCES PARENT
+  2483: # PHẦN 74 — SMS PREFERENCES PARENT
+  2484: 
+  2485: Parent có thể chọn:
+  2486: 
+  2487: ```text
+  2488: Vắng học SMS: ON
+  2489: Đi muộn SMS: ON
+  2490: Thi quan trọng SMS: ON
+  2491: Khẩn cấp SMS: ON
+  2492: Bài tập SMS: OFF
+  2493: Điểm SMS: OFF
+  2494: Báo cáo tuần SMS: OFF
+  2495: ```
+  2496: 
+  2497: Tôn trọng preference trước khi queue.
+  2498: 
+  2499: ---
+  2500: 
+  2501: # PHẦN 75 — SMS CALLBACK
+  2502: 
+  2503: Nếu eSMS hiện hỗ trợ delivery callback:
+  2504: 
+  2505: tạo:
+  2506: 
+  2507: ```text
+  2508: POST /api/v1/webhooks/esms
+  2509: ```
+  2510: 
+  2511: Có:
+  2512: 
+  2513: ```text
+  2514: validation
+  2515: idempotency
+  2516: provider message mapping
+  2517: status update
+  2518: ```
+  2519: 
+  2520: Nếu provider không có cryptographic signature:
+  2521: 
+  2522: ghi rõ limitation.
+-------------------------
+Line 2501: # PHẦN 75 — SMS CALLBACK
+  2501: # PHẦN 75 — SMS CALLBACK
+  2502: 
+  2503: Nếu eSMS hiện hỗ trợ delivery callback:
+  2504: 
+  2505: tạo:
+  2506: 
+  2507: ```text
+  2508: POST /api/v1/webhooks/esms
+  2509: ```
+  2510: 
+  2511: Có:
+  2512: 
+  2513: ```text
+  2514: validation
+  2515: idempotency
+  2516: provider message mapping
+  2517: status update
+  2518: ```
+  2519: 
+  2520: Nếu provider không có cryptographic signature:
+  2521: 
+  2522: ghi rõ limitation.
+  2523: 
+  2524: Không giả vờ verified.
+  2525: 
+  2526: ---
+  2527: 
+  2528: # PHẦN 76 — SMS OTP OPTIONAL
+  2529: 
+  2530: Có thể dùng sau cho:
+  2531: 
+  2532: ```text
+  2533: phone verification
+  2534: password recovery
+  2535: high-risk operation
+  2536: ```
+  2537: 
+  2538: OTP:
+  2539: 
+  2540: ```text
+-------------------------
+Line 2528: # PHẦN 76 — SMS OTP OPTIONAL
+  2528: # PHẦN 76 — SMS OTP OPTIONAL
+  2529: 
+  2530: Có thể dùng sau cho:
+  2531: 
+  2532: ```text
+  2533: phone verification
+  2534: password recovery
+  2535: high-risk operation
+  2536: ```
+  2537: 
+  2538: OTP:
+  2539: 
+  2540: ```text
+  2541: expire
+  2542: single use
+  2543: resend cooldown
+  2544: attempt limit
+  2545: rate limit
+  2546: ```
+  2547: 
+  2548: Không log OTP.
+  2549: 
+  2550: Không bắt login MVP phải OTP.
+  2551: 
+  2552: ---
+  2553: 
+  2554: # PHẦN 77 — AI HIỆN TẠI ĐANG SYNCHRONOUS
+  2555: 
+  2556: `worker/src/routes/ai.ts`
+  2557: 
+  2558: đang gọi Gemini trực tiếp trong request cho nhiều tác vụ.
+  2559: 
+  2560: Chuyển tác vụ dài sang:
+  2561: 
+  2562: ```text
+  2563: API
+  2564: → ai_jobs queued
+  2565: → AI_JOBS_QUEUE
+  2566: → consumer
+  2567: → Gemini
+-------------------------
+Line 3334: # PHẦN 109 — SMS TESTS
+  3334: # PHẦN 109 — SMS TESTS
+  3335: 
+  3336: Không gọi eSMS thật trong automated tests.
+  3337: 
+  3338: Mock provider.
+  3339: 
+  3340: Test:
+  3341: 
+  3342: ```text
+  3343: success
+  3344: provider error
+  3345: timeout
+  3346: invalid phone
+  3347: quota exhausted
+  3348: preference off
+  3349: duplicate idempotency
+  3350: retry
+  3351: max retry
+  3352: callback duplicate
+  3353: ```
+  3354: 
+  3355: ---
+  3356: 
+  3357: # PHẦN 110 — AI TESTS
+  3358: 
+  3359: Mock Gemini.
+  3360: 
+  3361: Test:
+  3362: 
+  3363: ```text
+  3364: valid JSON
+  3365: invalid JSON
+  3366: 429
+  3367: 500
+  3368: timeout
+  3369: quota
+  3370: job retry
+  3371: job fail
+  3372: job complete
+  3373: ownership
+-------------------------

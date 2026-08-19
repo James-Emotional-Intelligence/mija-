@@ -1,0 +1,117 @@
+=== MILESTONE 4 SYSTEM SPECS ===
+3560: 3.8 Messages improvements.
+3561: 
+3562: 3.9 Settings.
+3563: 
+3564: ---
+3565: 
+3566: # MILESTONE 4 — LEARNING CORE
+3567: 
+3568: 4.1 Assignments.
+3569: 
+3570: 4.2 Submissions.
+3571: 
+3572: 4.3 Multiple files.
+3573: 
+3574: 4.4 Rubrics.
+3575: 
+3576: 4.5 Grading.
+3577: 
+3578: 4.6 Question Bank.
+3579: 
+3580: 4.7 Question tags.
+3581: 
+3582: 4.8 Exam Generator.
+3583: 
+3584: 4.9 Online Exam.
+3585: 
+3586: 4.10 Autosave.
+3587: 
+3588: 4.11 Exam security.
+3589: 
+3590: 4.12 Essay grading.
+3591: 
+3592: 4.13 Student grades.
+3593: 
+3594: ---
+3595: 
+
+=== PHẦN 42 - 44 ===
+1597: # PHẦN 42 — ASSIGNMENTS FRONTEND
+1598: 
+1599: Backend assignments đã có một phần nhưng frontend thiếu.
+1600: 
+1601: Teacher:
+1602: 
+1603: ```text
+1604: List
+1605: Create
+1606: Edit
+1607: Draft
+1608: Publish
+1609: Archive
+1610: Class
+1611: Subject
+1612: Description
+1613: Due date
+1614: Files
+1615: Questions
+1616: Rubric
+1617: Late allowed
+1618: Resubmit allowed
+1619: Submissions
+1620: Pending grading
+1621: ```
+1622: 
+1623: ---
+1624: 
+1625: # PHẦN 43 — STUDENT ASSIGNMENTS
+1626: 
+1627: Route:
+1628: 
+1629: ```text
+1630: /dashboard/student/assignments
+1631: ```
+1632: 
+1633: Tabs:
+1634: 
+1635: ```text
+1636: Sắp tới
+1637: Quá hạn
+1638: Đã nộp
+1639: Đã chấm
+1640: ```
+1641: 
+1642: Có:
+1643: 
+1644: ```text
+1645: detail
+1646: text answer
+1647: multi-file
+1648: save draft
+1649: submit
+1650: resubmit
+1651: submission history
+1652: feedback
+1653: grade
+1654: ```
+1655: 
+1656: ---
+1657: 
+1658: # PHẦN 44 — RUBRICS & GRADING DATABASE
+1659: 
+1660: Hiện schema chưa có đầy đủ:
+1661: 
+1662: ```text
+1663: rubrics
+1664: rubric_criteria
+1665: grades
+1666: grade_history
+1667: grading_reviews
+1668: ```
+1669: 
+1670: Tạo migrations mới.
+1671: 
+1672: Không ghi final grade trực tiếp vào một field duy nhất mà không có history.
+1673: 
+1674: ---

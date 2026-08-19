@@ -1,0 +1,29 @@
+-- Add invitation/code columns to schools, classes, and students safely if they do not exist
+DROP PROCEDURE IF EXISTS AddColumnIfNotExists;
+
+CREATE PROCEDURE AddColumnIfNotExists()
+BEGIN
+  IF NOT EXISTS (
+    SELECT * FROM INFORMATION_SCHEMA.COLUMNS 
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'schools' AND COLUMN_NAME = 'code'
+  ) THEN
+    ALTER TABLE schools ADD COLUMN code VARCHAR(50) UNIQUE;
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT * FROM INFORMATION_SCHEMA.COLUMNS 
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'classes' AND COLUMN_NAME = 'code'
+  ) THEN
+    ALTER TABLE classes ADD COLUMN code VARCHAR(50) UNIQUE;
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT * FROM INFORMATION_SCHEMA.COLUMNS 
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'students' AND COLUMN_NAME = 'parent_code'
+  ) THEN
+    ALTER TABLE students ADD COLUMN parent_code VARCHAR(50) UNIQUE;
+  END IF;
+END;
+
+CALL AddColumnIfNotExists();
+DROP PROCEDURE IF EXISTS AddColumnIfNotExists;

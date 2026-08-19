@@ -1,0 +1,133 @@
+=== PHẦN 43 - 44 ===
+1200: Tabs:
+1201: 
+1202: ```text
+1203: Sắp tới
+1204: Quá hạn
+1205: Đã nộp
+1206: Đã chấm
+1207: ```
+1208: 
+1209: Có:
+1210: 
+1211: ```text
+1212: detail
+1213: text answer
+1214: multi-file
+1215: save draft
+1216: submit
+1217: resubmit
+1218: submission history
+1219: feedback
+1220: grade
+1221: ```
+1222: 
+1223: ---
+1224: 
+1225: # PHẦN 44 — RUBRICS & GRADING DATABASE
+1226: 
+1227: Hiện schema chưa có đầy đủ:
+1228: 
+1229: ```text
+1230: rubrics
+1231: rubric_criteria
+1232: grades
+1233: grade_history
+1234: grading_reviews
+1235: ```
+1236: 
+1237: Tạo migrations mới.
+1238: 
+1239: Không ghi final grade trực tiếp vào một field duy nhất mà không có history.
+1240: 
+1241: ---
+1242: 
+1243: # PHẦN 45 — QUESTION BANK API ĐANG THIẾU
+1244: 
+1245: Hiện có DB tables nhưng không có route questions CRUD riêng.
+1246: 
+1247: Tạo:
+1248: 
+1249: ```text
+1250: worker/src/routes/questions.ts
+1251: ```
+1252: 
+1253: Endpoints:
+1254: 
+1255: ```text
+1256: GET    /api/v1/questions
+1257: POST   /api/v1/questions
+1258: GET    /api/v1/questions/:id
+1259: PATCH  /api/v1/questions/:id
+1260: DELETE /api/v1/questions/:id
+1261: ```
+1262: 
+1263: Có question banks CRUD.
+1264: 
+1265: Filters:
+1266: 
+1267: ```text
+1268: school
+1269: grade
+1270: subject
+1271: topic
+1272: difficulty
+1273: type
+1274: tag
+1275: search
+1276: ```
+1277: 
+1278: ---
+1279: 
+1280: # PHẦN 46 — QUESTION BANK UI
+1281: 
+1282: Teacher route:
+1283: 
+1284: ```text
+1285: /dashboard/teacher/questions
+1286: ```
+1287: 
+1288: Có:
+1289: 
+1290: ```text
+1291: List
+1292: Search
+1293: Filter
+1294: Create
+1295: Edit
+1296: Duplicate
+1297: Archive
+1298: Bulk
+1299: Import
+
+=== MILESTONE 4 ===
+3550: 3.3 Behavior UI.
+3551: 
+3552: 3.4 Behavior categories.
+3553: 
+3554: 3.5 Documents/R2 UI.
+3555: 
+3556: 3.6 Announcements.
+3557: 
+3558: 3.7 Notification Center.
+3559: 
+3560: 3.8 Messages improvements.
+3561: 
+3562: 3.9 Settings.
+3563: 
+3564: ---
+3565: 
+3566: # MILESTONE 4 — LEARNING CORE
+3567: 
+3568: 4.1 Assignments.
+3569: 
+3570: 4.2 Submissions.
+3571: 
+3572: 4.3 Multiple files.
+3573: 
+3574: 4.4 Rubrics.
+3575: 
+3576: 4.5 Grading.
+3577: 
+3578: 4.6 Question Bank.
+3579: 
